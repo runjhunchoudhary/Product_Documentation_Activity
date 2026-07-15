@@ -1,0 +1,315 @@
+/* ===========================
+   DOCBATTLE ARENA
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#07121f,#0b1f35,#0a1630);
+    color:white;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* Background Glow */
+
+body::before{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:#00d9ff22;
+    border-radius:50%;
+    top:-150px;
+    left:-150px;
+    filter:blur(120px);
+    z-index:-1;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:450px;
+    height:450px;
+    background:#9b5cff22;
+    border-radius:50%;
+    right:-120px;
+    bottom:-120px;
+    filter:blur(120px);
+    z-index:-1;
+}
+
+.container{
+    width:90%;
+    max-width:1400px;
+    margin:auto;
+    padding:40px 0;
+}
+
+/* ===========================
+HEADER
+=========================== */
+
+header{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+header h1{
+    font-size:52px;
+    font-weight:800;
+    letter-spacing:2px;
+    color:#00e5ff;
+}
+
+header p{
+    margin-top:12px;
+    color:#9ec7ff;
+    font-size:18px;
+}
+
+/* ===========================
+SECTION TITLE
+=========================== */
+
+.section-title{
+    font-size:30px;
+    margin-bottom:25px;
+    color:white;
+}
+
+/* ===========================
+CARDS
+=========================== */
+
+.card{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(16px);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:20px;
+    padding:25px;
+    transition:.35s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    border-color:#00d9ff;
+    box-shadow:0 20px 45px rgba(0,217,255,.18);
+}
+
+/* ===========================
+ACTIVITY GRID
+=========================== */
+
+.activity-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    margin-bottom:60px;
+}
+
+.activity-card{
+    background:rgba(255,255,255,.06);
+    border-radius:18px;
+    padding:30px;
+    text-align:center;
+    cursor:pointer;
+    transition:.35s;
+}
+
+.activity-card:hover{
+    transform:translateY(-10px);
+    background:#00d9ff22;
+}
+
+.activity-card h2{
+    margin-top:20px;
+    font-size:24px;
+}
+
+.activity-card p{
+    margin-top:10px;
+    color:#b7d3ff;
+}
+
+/* ===========================
+LEADERBOARD
+=========================== */
+
+.leaderboard{
+    margin-top:30px;
+}
+
+.player{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(255,255,255,.07);
+    margin-bottom:16px;
+    padding:18px 25px;
+    border-radius:18px;
+    transition:.3s;
+}
+
+.player:hover{
+    transform:scale(1.02);
+}
+
+.player-left{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.rank{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+    background:#16273d;
+}
+
+.avatar{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    background:#00d9ff;
+    color:#001219;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:24px;
+    font-weight:700;
+}
+
+.name{
+    font-size:20px;
+    font-weight:600;
+}
+
+.score{
+    font-size:24px;
+    font-weight:700;
+    color:#00e5ff;
+}
+
+/* ===========================
+TOP 3
+=========================== */
+
+.first{
+    border-left:8px solid gold;
+}
+
+.second{
+    border-left:8px solid silver;
+}
+
+.third{
+    border-left:8px solid #cd7f32;
+}
+
+/* ===========================
+BUTTONS
+=========================== */
+
+button{
+    border:none;
+    padding:14px 30px;
+    border-radius:12px;
+    background:#00d9ff;
+    color:#00131f;
+    font-weight:700;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* ===========================
+HALL OF FAME
+=========================== */
+
+.hall-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:20px;
+}
+
+.hall-card{
+    background:rgba(255,255,255,.07);
+    border-radius:18px;
+    padding:25px;
+    text-align:center;
+}
+
+.hall-card h3{
+    color:#00e5ff;
+    margin-bottom:10px;
+}
+
+/* ===========================
+WRITING TIP
+=========================== */
+
+.tip{
+    margin-top:50px;
+    background:#10253d;
+    border-left:6px solid #00d9ff;
+    padding:25px;
+    border-radius:18px;
+}
+
+.tip h2{
+    margin-bottom:15px;
+}
+
+.tip p{
+    color:#cbdcff;
+    line-height:1.8;
+}
+
+/* ===========================
+FOOTER
+=========================== */
+
+footer{
+    margin-top:80px;
+    text-align:center;
+    color:#7da4d4;
+    padding-bottom:40px;
+}
+
+/* ===========================
+RESPONSIVE
+=========================== */
+
+@media(max-width:768px){
+
+header h1{
+    font-size:38px;
+}
+
+.player{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:15px;
+}
+
+.score{
+    align-self:flex-end;
+}
+
+}

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocBattle Arena</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+
+<h1>🏆 DOCBATTLE ARENA</h1>
+
+<p>Product Documentation Championship</p>
+
+</header>
+
+<!-- =========================
+ACTIVITIES
+========================== -->
+
+<h2 class="section-title">Activities</h2>
+
+<div class="activity-grid">
+
+<div class="activity-card">
+<i class="fas fa-book fa-3x"></i>
+<h2>DocBattle</h2>
+<p>Documentation Quiz Challenge</p>
+</div>
+
+<div class="activity-card">
+<i class="fas fa-microphone fa-3x"></i>
+<h2>Documentation Debate</h2>
+<p>Debate on Documentation Practices</p>
+</div>
+
+<div class="activity-card">
+<i class="fas fa-pen fa-3x"></i>
+<h2>Correct It Up</h2>
+<p>Grammar & Style Challenge</p>
+</div>
+
+<div class="activity-card">
+<i class="fas fa-bolt fa-3x"></i>
+<h2>FlashSpark</h2>
+<p>Lightning Learning Session</p>
+</div>
+
+</div>
+
+<!-- =========================
+LEADERBOARD
+========================== -->
+
+<h2 class="section-title">Live Leaderboard</h2>
+
+<div class="card">
+
+<div id="leaderboard">
+
+<!-- Filled by JavaScript -->
+
+</div>
+
+</div>
+
+<!-- =========================
+ADMIN PANEL
+========================== -->
+
+<h2 class="section-title">Admin Panel</h2>
+
+<div class="card">
+
+<label>Select Participant</label>
+
+<br><br>
+
+<select id="playerSelect">
+
+<option>Apoorva</option>
+<option>Dheeraj</option>
+<option>Jatin</option>
+<option>Lalita</option>
+<option>Ranjit</option>
+<option>Ruqaiyya</option>
+<option>Utsav</option>
+
+</select>
+
+<br><br>
+
+<label>Points</label>
+
+<br><br>
+
+<input
+type="number"
+id="points"
+placeholder="Enter points">
+
+<br><br>
+
+<button onclick="updateScore()">
+
+Add Points
+
+</button>
+
+&nbsp;
+
+<button onclick="resetScores()">
+
+Reset All
+
+</button>
+
+&nbsp;
+
+<button onclick="showWinner()">
+
+Current Leader
+
+</button>
+
+</div>
+
+<!-- =========================
+HALL OF FAME
+========================== -->
+
+<h2 class="section-title">
+
+
+<h2 class="section-title">Hall of Fame</h2>
+
+<div class="hall-grid">
+
+<div class="hall-card">
+
+<h3>🏆 Current Champion</h3>
+
+<h2 id="championName">No Winner Yet</h2>
+
+<p id="championScore">0 Points</p>
+
+</div>
+
+</div>
+
+<!-- =========================
+TIP OF THE WEEK
+========================== -->
+
+<div class="tip">
+
+<h2>💡 Documentation Tip of the Week</h2>
+
+<p>
+
+<strong>Use <em>sign in</em> and <em>sign out</em> when referring to starting or ending a user session.</strong>
+
+<br><br>
+
+✅ Use <strong>sign in</strong> and <strong>sign out</strong> (verb forms).
+
+<br><br>
+
+❌ Avoid <strong>log in</strong>, <strong>login</strong>, <strong>log on</strong>, <strong>log out</strong>, <strong>signin</strong>, or <strong>sign-in</strong> unless those exact terms appear in the UI.
+
+<br><br>
+
+💡 Always write <strong>sign in</strong> and <strong>sign out</strong> as <strong>two separate words</strong>.
+
+</p>
+
+</div>
+
+<footer>
+
+Made with ❤️ for Product Documentation Team
+
+</footer>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+
+function updateScore(){
+
+let player=document.getElementById("playerSelect").value;
+
+let points=parseInt(document.getElementById("points").value);
+
+if(isNaN(points)){
+
+alert("Enter valid points");
+
+return;
+
+}
+
+addPoints(player,points);
+
+document.getElementById("points").value="";
+
+}
+
+function showWinner(){
+
+getWinner();
+
+}
+
+</script>
+
+</body>
+
+</html>
