@@ -4,13 +4,13 @@
 
 // Default Participants
 const defaultPlayers = [
-    { name: "Apoorva", score: 0 },
-    { name: "Dheeraj", score: 0 },
-    { name: "Jatin", score: 0 },
-    { name: "Lalita", score: 0 },
+    { name: "Apoorva", score: 110 },
+    { name: "Dheeraj", score: 20 },
+    { name: "Jatin", score: 50 },
+    { name: "Lalita", score: 190 },
     { name: "Ranjit", score: 0 },
-    { name: "Ruqaiyya", score: 0 },
-    { name: "Utsav", score: 0 }
+    { name: "Ruqaiyya", score: 70 },
+    { name: "Utsav", score: 50 }
 ];
 
 // Load saved data
