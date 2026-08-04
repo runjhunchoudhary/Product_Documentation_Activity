@@ -1,8 +1,5 @@
-// ===============================
-// DOCBATTLE SCOREBOARD
-// ===============================
+import { db, ref, set, onValue } from "./firebase.js";
 
-// Default Participants
 const defaultPlayers = [
     { name: "Apoorva", score: 0 },
     { name: "Dheeraj", score: 0 },
@@ -13,15 +10,36 @@ const defaultPlayers = [
     { name: "Utsav", score: 0 }
 ];
 
-// Load saved data
-let players = JSON.parse(localStorage.getItem("docbattlePlayers")) || defaultPlayers;
+let players = [];
 
-// Save data
-function savePlayers() {
-    localStorage.setItem("docbattlePlayers", JSON.stringify(players));
-}
+const playersRef = ref(db, "players");
 
+// ----------------------
+// Listen for realtime updates
+// ----------------------
+
+onValue(playersRef, (snapshot) => {
+
+    if (snapshot.exists()) {
+
+        players = snapshot.val();
+
+    } else {
+
+        players = [...defaultPlayers];
+
+        set(playersRef, players);
+
+    }
+
+    renderLeaderboard();
+
+});
+
+// ----------------------
 // Render Leaderboard
+// ----------------------
+
 function renderLeaderboard() {
 
     players.sort((a, b) => b.score - a.score);
@@ -40,6 +58,7 @@ function renderLeaderboard() {
 
         leaderboard.innerHTML += `
         <div class="player ${rankClass}">
+
             <div class="player-left">
 
                 <div class="rank">
@@ -63,66 +82,85 @@ function renderLeaderboard() {
         </div>
         `;
     });
-    document.getElementById("championName").innerHTML = players[0].name;
-    document.getElementById("championScore").innerHTML = players[0].score + " Points";
 
-    savePlayers();
+    document.getElementById("championName").innerHTML = players[0].name;
+
+    document.getElementById("championScore").innerHTML =
+        players[0].score + " Points";
 }
 
+// ----------------------
 // Add Points
+// ----------------------
+
 function addPoints(playerName, points) {
 
     const player = players.find(p => p.name === playerName);
 
-    if (!player) {
-        alert("Player not found!");
-        return;
-    }
+    if (!player) return;
 
     player.score += points;
 
-    renderLeaderboard();
+    set(playersRef, players);
 
 }
 
-// Reset Scores
+// ----------------------
+// Reset
+// ----------------------
+
 function resetScores() {
 
     players.forEach(player => {
+
         player.score = 0;
+
     });
 
-    renderLeaderboard();
+    set(playersRef, players);
 
 }
 
+// ----------------------
 // Winner
+// ----------------------
+
 function getWinner() {
 
-    players.sort((a, b) => b.score - a.score);
+    const winner = [...players].sort((a, b) => b.score - a.score)[0];
 
-    alert(
-        `🏆 Current Leader\n\n${players[0].name}\n${players[0].score} Points`
-    );
+    alert(`🏆 Current Leader
+
+${winner.name}
+
+${winner.score} Points`);
 
 }
 
-// Initialize
-renderLeaderboard();
+// ----------------------
+// Expose functions
+// ----------------------
 
+window.updateScore = function () {
 
-// =========================================
-// QUICK COMMANDS
-// =========================================
+    const player = document.getElementById("playerSelect").value;
 
-// Open browser console (F12)
-// Then type:
+    const points = parseInt(document.getElementById("points").value);
 
-// addPoints("Apoorva",10)
-// addPoints("Dheeraj",7)
-// addPoints("Jatin",5)
-// addPoints("Lalita",2)
+    if (isNaN(points)) {
 
-// getWinner()
+        alert("Enter valid points");
 
-// resetScores()
+        return;
+
+    }
+
+    addPoints(player, points);
+
+    document.getElementById("points").value = "";
+
+};
+
+window.resetScores = resetScores;
+
+window.showWinner = getWinner;
