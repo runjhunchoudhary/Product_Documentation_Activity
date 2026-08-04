@@ -195,37 +195,8 @@ Made with ❤️ for Product Documentation Team
 
 </div>
 
-<script src="script.js"></script>
+<script type="module" src="script.js"></script>
 
-<script>
-
-function updateScore(){
-
-let player=document.getElementById("playerSelect").value;
-
-let points=parseInt(document.getElementById("points").value);
-
-if(isNaN(points)){
-
-alert("Enter valid points");
-
-return;
-
-}
-
-addPoints(player,points);
-
-document.getElementById("points").value="";
-
-}
-
-function showWinner(){
-
-getWinner();
-
-}
-
-</script>
 
 </body>
 
